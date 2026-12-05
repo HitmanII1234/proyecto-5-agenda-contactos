@@ -1,0 +1,13 @@
+# Agenda de Contactos — API
+# Pasa el header Authorization a PHP (Apache/CGI/FastCGI lo eliminan por defecto)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+
+# Sin listado de carpetas
+Options -Indexes

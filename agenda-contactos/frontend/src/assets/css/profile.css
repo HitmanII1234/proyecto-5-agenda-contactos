@@ -1,0 +1,131 @@
+/* =====================================================================
+   Perfil: tarjeta de identidad + formulario de edición
+   ===================================================================== */
+
+.profile-page {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  max-width: 1040px;
+}
+
+/* ─── Tarjeta de identidad ──────────────────────────────────────────── */
+.profile-card {
+  position: sticky;
+  top: calc(var(--navbar-h) + 20px);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-card__band {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 96px;
+  padding: 0 14px 10px;
+  background:
+    radial-gradient(300px 120px at 100% 0%, rgba(255, 255, 255, 0.16), transparent 70%),
+    linear-gradient(135deg, var(--primary) 0%, var(--primary-ink) 100%);
+}
+
+.profile-card__band span {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.profile-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 22px 22px;
+  text-align: center;
+}
+
+.profile-card__avatar {
+  margin-top: -52px;
+  border: 4px solid var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.profile-card__name {
+  margin-top: 12px;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.profile-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.profile-card__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.profile-card__facts div {
+  padding: 12px 8px;
+}
+
+.profile-card__facts div + div {
+  border-left: 1px solid var(--line);
+}
+
+.profile-card__facts dt {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.profile-card__facts dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.profile-card__body > .alert {
+  width: 100%;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+/* ─── Formulario ────────────────────────────────────────────────────── */
+.profile-form > .alert {
+  margin-bottom: 16px;
+}
+
+.profile-form__form {
+  display: grid;
+  gap: 18px;
+}
+
+.profile-form__form .form-actions {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .profile-page {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    position: static;
+  }
+}

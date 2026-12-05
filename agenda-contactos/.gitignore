@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.log
+backend/api/uploads/usuarios/*
+backend/api/uploads/contactos/*
+!backend/api/uploads/usuarios/.htaccess
+!backend/api/uploads/usuarios/index.html
+!backend/api/uploads/contactos/.htaccess
+!backend/api/uploads/contactos/index.html

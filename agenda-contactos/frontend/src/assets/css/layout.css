@@ -1,0 +1,363 @@
+/* =====================================================================
+   Estructura de la aplicación: marca, sidebar, barra superior, páginas
+   ===================================================================== */
+
+/* ─── Marca ─────────────────────────────────────────────────────────── */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.brand--small .brand__mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.brand--small .brand__name {
+  font-size: 1.05rem;
+}
+
+.brand--light,
+.brand--light:hover {
+  color: #fff;
+}
+
+.brand--light .brand__mark {
+  background: #fff;
+  color: var(--primary);
+}
+
+/* ─── Shell ─────────────────────────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-shell__main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-w);
+}
+
+.app-shell__content {
+  padding: 28px clamp(16px, 3vw, 40px) 64px;
+}
+
+.page {
+  width: min(1180px, 100%);
+  margin-inline: auto;
+}
+
+/* ─── Sidebar ───────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-w);
+  padding: 20px 14px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.sidebar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 22px;
+}
+
+.sidebar__close {
+  display: none;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.sidebar__link:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.sidebar__link.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.sidebar__count {
+  margin-left: auto;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: var(--text-xs);
+  text-align: center;
+  box-shadow: inset 0 0 0 1px var(--primary-soft-2);
+}
+
+.sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.sidebar__user:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.sidebar__user-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.sidebar__user-text strong {
+  font-size: var(--text-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__user-text small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.sidebar__logout:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* ─── Barra superior ────────────────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--navbar-h);
+  padding: 0 clamp(16px, 3vw, 40px);
+  background: rgba(243, 244, 248, 0.86);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar__menu {
+  display: none;
+}
+
+.navbar__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.navbar__avatar {
+  border-radius: 50%;
+}
+
+.navbar__avatar .avatar {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-strong);
+}
+
+/* ─── Encabezado de página ─────────────────────────────────────────── */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+.page-header__title {
+  font-size: var(--text-2xl);
+}
+
+.page-header__lead {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.form-page > .alert {
+  margin-bottom: 18px;
+}
+
+.form-panel {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-panel__title {
+  margin-bottom: 20px;
+  font-size: var(--text-lg);
+}
+
+.form-panel__lead {
+  margin: -12px 0 20px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Transición entre páginas */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page-leave-to {
+  opacity: 0;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .app-shell__main {
+    margin-left: 0;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s var(--ease);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar__close {
+    display: inline-grid;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: block;
+    background: rgba(27, 30, 46, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease);
+  }
+
+  .sidebar-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar__menu {
+    display: inline-grid;
+    margin-left: -8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar__add span {
+    display: none;
+  }
+
+  .navbar__add {
+    width: 38px;
+    padding: 0;
+  }
+
+  .app-shell__content {
+    padding-top: 20px;
+  }
+}
