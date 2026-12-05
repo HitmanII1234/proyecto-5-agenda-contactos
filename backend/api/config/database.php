@@ -11,11 +11,16 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/helpers.php';
 
-define('DB_HOST', getenv('DB_HOST') ?: 'mysql-TU-USUARIO.alwaysdata.net'); // Servidor MySQL remoto
-define('DB_PORT', getenv('DB_PORT') ?: '3306');                            // Puerto MySQL
-define('DB_NAME', getenv('DB_NAME') ?: 'agenda_contactos');                // Nombre de la base de datos
-define('DB_USER', getenv('DB_USER') ?: 'root');                            // Usuario de MySQL
-define('DB_PASS', getenv('DB_PASS') ?: '');                                // Contraseña de MySQL
+// Archivo opcional sólo para despliegue en servidor (ignorado por Git).
+if (is_file(__DIR__ . '/database.local.php')) {
+    require_once __DIR__ . '/database.local.php';
+}
+
+if (!defined('DB_HOST')) define('DB_HOST', getenv('DB_HOST') ?: 'mysql-hitman.alwaysdata.net');
+if (!defined('DB_PORT')) define('DB_PORT', getenv('DB_PORT') ?: '3306');
+if (!defined('DB_NAME')) define('DB_NAME', getenv('DB_NAME') ?: 'hitman_agenda');
+if (!defined('DB_USER')) define('DB_USER', getenv('DB_USER') ?: 'hitman');
+if (!defined('DB_PASS')) define('DB_PASS', getenv('DB_PASS') ?: '');
 
 /**
  * Devuelve una única conexión PDO por petición.

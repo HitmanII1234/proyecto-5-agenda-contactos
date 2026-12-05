@@ -2,6 +2,7 @@ node_modules
 dist
 .DS_Store
 *.log
+backend/api/config/database.local.php
 backend/api/uploads/usuarios/*
 backend/api/uploads/contactos/*
 !backend/api/uploads/usuarios/.htaccess
