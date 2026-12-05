@@ -13,13 +13,12 @@ proyecto-5-agenda-contactos/
 
 ## Integrantes y Roles
 
-> Completa esta tabla con los datos reales de tu equipo antes de entregar.
 
 | Integrante | Usuario de GitHub | Rol |
 |---|---|---|
-| *(Tu nombre)* | `@HitmanII1234` | *(Ej. Full Stack / Back-End / Front-End)* |
-| *(Integrante 2)* | `@usuario2` | *(Rol)* |
-
+| *(Enrique Alejandro Alvarez Escobar)* | `@HitmanII1234` | *(data base/front end y back end)* |
+| *(Jose Luis Goméz Gutierrez)* | `@kode` | *(Back end)* |
+| *(Sergio Luna Anton)* | `@hownioni` | *(Front end)* |
 - Instrucciones del API: [`backend/README.md`](backend/README.md)
 - Instrucciones del Front-End: [`frontend/README.md`](frontend/README.md)
 
