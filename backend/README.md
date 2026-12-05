@@ -80,8 +80,8 @@ Otros ajustes en `api/config/helpers.php`:
 1. Sube la carpeta **`api/` completa** a `htdocs/` (o `public_html/`) con el administrador de
    archivos o FTP (FileZilla). Incluye los archivos `.htaccess` (son ocultos: activa "mostrar ocultos").
 2. Verifica que `api/uploads/usuarios/` y `api/uploads/contactos/` tengan permiso de escritura (755).
-3. La URL del API será: `https://TU-DOMINIO/api` → esa es la que va en `config.json` del Front-End.
-4. Prueba en el navegador `https://TU-DOMINIO/api/auth/perfil.php`: debe responder
+3. La URL del API será: `https://hitman.alwaysdata.net/api` → esa es la que va en `config.json` del Front-End.
+4. Prueba en el navegador `https://hitman.alwaysdata.net/api/auth/perfil.php`: debe responder
    `{"success":false,"message":"Token no proporcionado"}`.
 
 ## 5. Configurar CORS (GitHub Pages)
@@ -92,13 +92,13 @@ En `api/config/cors.php`:
 define('CORS_ORIGINS', [
     'http://localhost:5173',
     'http://localhost:4173',
-    'https://TU-USUARIO.github.io',   // ← tu GitHub Pages: esquema + dominio, sin ruta ni "/" final
+    'https://hitmanii1234.github.io',   // ← tu GitHub Pages: esquema + dominio, sin ruta ni "/" final
 ]);
 define('CORS_ALLOW_GITHUB_PAGES', true);
 define('CORS_ALLOW_ALL', true);
 ```
 
-- El origen es sólo `https://TU-USUARIO.github.io`, **aunque** la app esté en `/agenda-contactos/`.
+- El origen es sólo `https://hitmanii1234.github.io`, **aunque** la app esté en `/proyecto-5-agenda-contactos/`.
 - `CORS_ALLOW_GITHUB_PAGES = true` acepta cualquier `https://*.github.io`. Se deja activo porque el
   profesor conectará el Front-End de **otro equipo** a este API. Es seguro porque la autenticación va en
   el header `Authorization` y no en cookies. Si quieres restringirlo, ponlo en `false` y agrega a la

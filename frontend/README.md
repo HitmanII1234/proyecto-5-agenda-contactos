@@ -58,7 +58,7 @@ cd frontend
 npm install
 npm run dev       # desarrollo en http://localhost:5173
 npm run build     # genera dist/ (incluye 404.html y .nojekyll)
-npm run preview   # sirve dist/ en http://localhost:4173/agenda-contactos/
+npm run preview   # sirve dist/ en http://localhost:4173/proyecto-5-agenda-contactos/
 ```
 
 ## 3. Configurar `config.json`
@@ -67,7 +67,7 @@ npm run preview   # sirve dist/ en http://localhost:4173/agenda-contactos/
 
 ```json
 {
-    "API_URL": "https://TU-DOMINIO/api"
+    "API_URL": "https://hitman.alwaysdata.net/api"
 }
 ```
 
@@ -75,7 +75,7 @@ npm run preview   # sirve dist/ en http://localhost:4173/agenda-contactos/
 > pon temporalmente `"http://localhost:8080/api"` y **vuelve a cambiarlo antes de hacer commit**.
 
 - Sin `/` final (si lo pones se elimina automáticamente).
-- Para producción usa la URL HTTPS del hosting, p. ej. `"https://api-equipo1.alwaysdata.net/api"`.
+- Para producción usa la URL HTTPS del hosting, p. ej. `"https://hitman.alwaysdata.net/api"`.
 - Se descarga con `cache: 'no-store'`, así que al recargar siempre se usa la versión actual.
 
 ## 4. Ejecución local completa
@@ -120,12 +120,12 @@ const GITHUB_PAGES_BASE = '/proyecto-5-agenda-contactos/'   // repo "proyecto-5-
    cd frontend
    git init && git add . && git commit -m "Agenda de contactos"
    git branch -M main
-   git remote add origin https://github.com/TU-USUARIO/agenda-contactos.git
+   git remote add origin https://github.com/HitmanII1234/proyecto-5-agenda-contactos.git
    git push -u origin main
    ```
 2. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Cada `push` a `main` ejecuta `.github/workflows/deploy.yml` y publica en
-   `https://TU-USUARIO.github.io/agenda-contactos/`.
+   `https://hitmanii1234.github.io/proyecto-5-agenda-contactos/`.
 
 ### c) Opción manual (rama `gh-pages`)
 
@@ -138,11 +138,11 @@ Luego **Settings → Pages → Source: Deploy from a branch → `gh-pages` / roo
 
 ### d) Rutas SPA y config.json en producción
 
-- `postbuild.js` copia `index.html` a `404.html`: abrir o recargar `/agenda-contactos/perfil` funciona.
+- `postbuild.js` copia `index.html` a `404.html`: abrir o recargar `/proyecto-5-agenda-contactos/perfil` funciona.
 - `config.json` se lee desde `import.meta.env.BASE_URL`, es decir
-  `https://TU-USUARIO.github.io/agenda-contactos/config.json`. Ábrelo en el navegador para verificar
+  `https://hitmanii1234.github.io/proyecto-5-agenda-contactos/config.json`. Ábrelo en el navegador para verificar
   que se publicó.
-- Recuerda agregar `https://TU-USUARIO.github.io` al CORS del Back-End (`backend/api/config/cors.php`).
+- Recuerda agregar `https://hitmanii1234.github.io` al CORS del Back-End (`backend/api/config/cors.php`).
 
 ## 7. Detalles de implementación
 
